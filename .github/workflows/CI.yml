@@ -7,7 +7,7 @@ on:
       - main
 
 env:
-  PROJECT_PATH: "${{ github.workspace }}/OldCopiedApp/OldCopiedApp.csproj"
+  PROJECT_PATH: "${{ github.workspace }}/DevConfig.Console.CIFailureDemo/DevConfig.Console.CIFailureDemo.csproj"
 
 jobs:
   Build:
@@ -19,7 +19,7 @@ jobs:
       - name: Restore nuget pkgs
         shell: bash
         run: |
-          $filterString = "*OldCopiedApp.sln" || true
+          $filterString = "*DevConfig.Console.CIFailureDemo.sln" || true
           echo "Checking solution filter *OldCopiedApp.sln"
 
       - name: Build the project

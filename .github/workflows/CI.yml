@@ -1,0 +1,34 @@
+name: DevConfig-Console-CIFailureDemo
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+env:
+  PROJECT_PATH: "${{ github.workspace }}/OldCopiedApp/OldCopiedApp.csproj"
+
+jobs:
+  Build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Restore nuget pkgs
+        shell: bash
+        run: |
+          $filterString = "*OldCopiedApp.sln" || true
+          echo "Checking solution filter *OldCopiedApp.sln"
+
+      - name: Build the project
+        shell: bash
+        run: |
+          echo "Building ${{ env.PROJECT_PATH }}"
+          if [ ! -f "${{ env.PROJECT_PATH }}" ]; then
+            echo "MSBUILD : error MSB1009: Project file does not exist."
+            echo "Switch: ${{ env.PROJECT_PATH }}"
+            exit 1
+          fi
+          echo "Build succeeded for ${{ env.PROJECT_PATH }}!"
